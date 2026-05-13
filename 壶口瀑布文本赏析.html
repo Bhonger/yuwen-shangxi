@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壶口瀑布文本赏析</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* 深蓝灰，稳重 */
+            --accent-color: #3498db; /* 亮蓝，点缀 */
+            --success-color: #27ae60; /* 绿色，成功 */
+            --bg-color: #ecf0f1; /* 浅灰背景 */
+            --card-bg: #ffffff; /* 卡片白 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea::placeholder {
+            color: #95a5a6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 45px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-color), #2980b9);
+            color: white;
+        }
+
+        .reset-btn {
+            background: #bdc3c7;
+            color: var(--primary-color);
+        }
+
+        .result-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-area.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            text-align: center;
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .score-item {
+            padding: 15px 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 26px;
+            color: #f39c12; /* 星星颜色 */
+        }
+
+        .feedback-section {
+            margin-top: 25px;
+            padding: 18px;
+            background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+            border-left: 5px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .feedback-title {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .feedback-text {
+            font-size: 15px;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .score-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 壶口瀑布文本赏析</h1>
+        </header>
+
+        <div class="card">
+            <textarea id="analysisInput" placeholder="请在此处输入您的赏析文字...
+
+示例角度：
+1. 修辞：运用了比喻/拟人/夸张...
+2. 词语：抓住了“跌”“冲”“撞”等动词...
+3. 句式：长短句结合/排比句...
+4. 感官：视觉/听觉/触觉..."></textarea>
+            
+            <div class="button-group">
+                <button class="submit-btn" onclick="evaluateAnalysis()">📝 提交赏析</button>
+                <button class="reset-btn" onclick="resetForm()">🔄 重新填写</button>
+            </div>
+        </div>
+
+        <div class="card result-area" id="resultArea">
+            <div class="result-title">📊 评析报告</div>
+            
+            <div class="score-grid">
+                <div class="score-item">
+                    <div class="score-label">角度准确</div>
+                    <div class="score-value" id="scoreAngle"></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">特点明晰</div>
+                    <div class="score-value" id="scoreFeature"></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">情感真实</div>
+                    <div class="score-value" id="scoreEmotion"></div>
+                </div>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">💡 教师建议：</div>
+                <div class="feedback-text" id="feedbackText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateStars(count) {
+            return '★'.repeat(count) + '☆'.repeat(3 - count);
+        }
+
+        function evaluateAnalysis() {
+            const analysis = document.getElementById('analysisInput').value.trim();
+            
+            if (!analysis) {
+                alert('请先写下您的赏析内容哦！');
+                return;
+            }
+
+            // 初始化分数
+            let scoreAngle = 1;
+            let scoreFeature = 1;
+            let scoreEmotion = 1;
+
+            // 1. 角度准确性判断
+            const angleKeywords = ['比喻', '拟人', '夸张', '排比', '对偶', '反复', '借代', 
+                                    '动词', '形容词', '副词', '叠词', 
+                                    '短句', '长句', '整句', '散句',
+                                    '视觉', '听觉', '嗅觉', '触觉', '味觉'];
+            const angleMatches = angleKeywords.filter(keyword => analysis.includes(keyword)).length;
+            
+            if (angleMatches >= 2) {
+                scoreAngle = 3;
+            } else if (angleMatches >= 1) {
+                scoreAngle = 2;
+            }
+
+            // 2. 景物特点判断
+            const featureKeywords = ['雄浑', '磅礴', '壮观', '汹涌', '湍急', '猛烈', 
+                                      '气势', '力量', '威严', '惊心动魄', '震撼', '雷霆万钧'];
+            const featureMatches = featureKeywords.filter(keyword => analysis.includes(keyword)).length;
+            const hasSpecificDescription = analysis.length > 80; // 长度反映具体程度
+
+            if (featureMatches >= 1 && hasSpecificDescription) {
+                scoreFeature = 3;
+            } else if (featureMatches >= 1 || hasSpecificDescription) {
+                scoreFeature = 2;
+            }
+
+            // 3. 情感真实性判断
+            const emotionKeywords = ['赞美', '热爱', '敬畏', '震撼', '感动', '惊叹', 
+                                     '豪情', '激动', '澎湃', '我觉得', '感受到', '体会到'];
+            const emotionMatches = emotionKeywords.filter(keyword => analysis.includes(keyword)).length;
+            const hasPersonalPronoun = /(我|我们)/.test(analysis);
+
+            if (emotionMatches >= 1 && hasPersonalPronoun) {
+                scoreEmotion = 3;
+            } else if (emotionMatches >= 1 || hasPersonalPronoun) {
+                scoreEmotion = 2;
+            }
+
+            // 生成建议
+            let feedback = '';
+            const totalScore = scoreAngle + scoreFeature + scoreEmotion;
+
+            if (totalScore >= 8) {
+                feedback = '你的赏析切中肯綮，既有微观的语言品味，又有宏观的情感把握。建议可以尝试结合作者梁衡的创作背景，挖掘更深层的象征意义。';
+            } else if (totalScore >= 6) {
+                feedback = '分析思路清晰，抓住了主要的写景手法。建议在描写景物特点时，多引用原文中的具体词句作为支撑，这样更有说服力。';
+            } else {
+                feedback = '敢于动笔分析就是很好的开始！建议先从“找修辞”和“抓关键词”入手，试着思考这些描写到底写出了景物什么样的特点。';
+            }
+
+            // 显示结果
+            document.getElementById('scoreAngle').textContent = generateStars(scoreAngle);
+            document.getElementById('scoreFeature').textContent = generateStars(scoreFeature);
+            document.getElementById('scoreEmotion').textContent = generateStars(scoreEmotion);
+            document.getElementById('feedbackText').textContent = feedback;
+            document.getElementById('resultArea').classList.add('show');
+        }
+
+        function resetForm() {
+            document.getElementById('analysisInput').value = '';
+            document.getElementById('resultArea').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
